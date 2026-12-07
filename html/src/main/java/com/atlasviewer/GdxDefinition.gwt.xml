@@ -5,7 +5,6 @@
     <entry-point class="com.atlasviewer.client.HtmlLauncher"/>
     <source path="client"/>
 
-    <!-- The preloader copies this directory to war/assets and writes assets.txt. -->
     <set-configuration-property name="gdx.assetpath" value="../assets"/>
     <set-configuration-property name="xsiframe.failIfScriptTag" value="FALSE"/>
 

@@ -19,8 +19,6 @@ gwt {
     modules = ['com.atlasviewer.GdxDefinition']
     logLevel = 'INFO'
 
-    // GWT compiles from source, so the shared core module and the HTML client need to be
-    // explicit source roots. This also makes core's .gwt.xml descriptor visible.
     src = files(
             file('../core/src/main/java'),
             file('../core/src/main/resources'),
@@ -34,7 +32,6 @@ gwt {
     }
 }
 
-// The GWT preloader copies assets referenced by gdx.assetpath to war/assets.
 tasks.register('dist', Copy) {
     dependsOn 'compileGwt'
     into layout.buildDirectory.dir('dist')

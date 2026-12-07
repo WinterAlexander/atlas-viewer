@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Generate deterministic test atlases and page images."""
 from PIL import Image, ImageDraw, ImageFont
 import os
 
@@ -11,14 +10,10 @@ FONT_PATH = "/usr/share/fonts/TTF/DejaVuSans.ttf"
 font_small = ImageFont.truetype(FONT_PATH, 11)
 font_big = ImageFont.truetype(FONT_PATH, 18)
 
-# ---------------------------------------------------------------------------
-# Basic, single-page feature sampler.
-# ---------------------------------------------------------------------------
 W = H = 512
 img = Image.new("RGBA", (W, H), (24, 29, 38, 255))
 draw = ImageDraw.Draw(img)
 
-# Subtle grid so scale/positioning is easy to judge.
 for x in range(0, W, 32):
     draw.line([(x, 0), (x, H)], fill=(38, 45, 58, 255))
 for y in range(0, H, 32):
@@ -29,7 +24,6 @@ for y in range(0, H, 128):
     draw.line([(0, y), (W, y)], fill=(52, 62, 80, 255), width=1)
 draw.text((20, 460), "BASIC ATLAS  ·  512 x 512  ·  test fixture", font=font_big, fill=(120, 135, 158, 255))
 
-# name, x, y, packed w, h, color, text
 tiles = [
     ("hero_idle", 16, 16, 96, 64, (52, 101, 164), "idle"),
     ("hero_walk", 128, 16, 96, 64, (53, 145, 104), "walk"),
@@ -59,13 +53,11 @@ for name, x, y, w, h, color, label in tiles:
     if label:
         draw.text((x + 3, y + 2), label, font=font_small, fill=(255, 255, 255, 255))
 
-# Transparent window inside alpha_blob so the app's checkerboard is visible.
 mask = Image.new("L", (W, H), 0)
 mask_draw = ImageDraw.Draw(mask)
 mask_draw.ellipse([238, 238, 274, 274], fill=255)
 img.putalpha(Image.composite(Image.new("L", (W, H), 0), img.getchannel("A"), mask))
 
-# Rotated markers.
 draw = ImageDraw.Draw(img)
 draw.line([(300 + 20, 16 + 8), (300 + 20, 16 + 72)], fill=(255, 230, 100, 255), width=2)
 draw.polygon([(300 + 20, 16 + 8), (300 + 15, 16 + 18), (300 + 25, 16 + 18)], fill=(255, 230, 100, 255))
@@ -223,10 +215,6 @@ edge_bleed
 with open(os.path.join(OUT, "basic.atlas"), "w", encoding="utf-8") as fh:
     fh.write(basic_atlas)
 
-# ---------------------------------------------------------------------------
-# Multi-page atlas. Page files intentionally live in a subdirectory in the
-# atlas but the browser only provides their basenames.
-# ---------------------------------------------------------------------------
 p0 = Image.new("RGBA", (256, 128), (36, 48, 62, 255))
 d0 = ImageDraw.Draw(p0)
 for x in range(0, 256, 16):
@@ -330,10 +318,6 @@ cinder
 with open(os.path.join(OUT, "multipage.atlas"), "w", encoding="utf-8") as fh:
     fh.write(multipage_atlas)
 
-# ---------------------------------------------------------------------------
-# A page whose atlas metadata is stale. Region coordinates use the real
-# 96x128 texture, while the header (incorrectly) says 96x96.
-# ---------------------------------------------------------------------------
 mismatch = Image.new("RGBA", (96, 128), (22, 27, 35, 255))
 md = ImageDraw.Draw(mismatch)
 md.rectangle([0, 0, 31, 31], fill=(219, 121, 47, 255), outline=(255, 255, 255, 255))

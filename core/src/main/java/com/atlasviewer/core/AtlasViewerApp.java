@@ -18,10 +18,6 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-/**
- * The shared libGDX application. It has no platform-specific dependencies: the web and desktop
- * launchers both feed it atlas text plus decoded page {@link Pixmap}s.
- */
 public class AtlasViewerApp implements ApplicationListener {
     private static final float MIN_LABEL_SCALE = 0.32f;
     private static final float MAX_LABEL_SCALE = 1.05f;
@@ -173,12 +169,12 @@ public class AtlasViewerApp implements ApplicationListener {
         initialized = true;
     }
 
-    /** True after create() has completed successfully. */
+    
     public boolean isInitialized() {
         return initialized;
     }
 
-    /** Number of render() calls. The web shell uses this to detect a canvas that never starts. */
+    
     public long getRenderedFrames() {
         return renderedFrames;
     }
@@ -305,7 +301,7 @@ public class AtlasViewerApp implements ApplicationListener {
         float pageH = page.displayHeight() * view.scale;
         float pageYUp = height - pageYTop - pageH;
 
-        // Shadow behind the page.
+        
         enableBlending();
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         shapes.setColor(0f, 0f, 0f, 0.45f);
@@ -330,7 +326,7 @@ public class AtlasViewerApp implements ApplicationListener {
         }
         batch.end();
 
-        // Region fills.
+        
         enableBlending();
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         for (int i = 0; i < page.regions.size; i++) {
@@ -347,7 +343,7 @@ public class AtlasViewerApp implements ApplicationListener {
         }
         shapes.end();
 
-        // Region borders.
+        
         enableBlending();
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         for (int i = 0; i < page.regions.size; i++) {
@@ -363,7 +359,7 @@ public class AtlasViewerApp implements ApplicationListener {
             shapes.setColor(color.r, color.g, color.b, active ? 1f : 0.82f);
             fillOutline(x, y, w, h, thickness);
         }
-        // Page border.
+        
         shapes.setColor(0.72f, 0.8f, 0.92f, 0.55f);
         fillOutline(pageX, pageYTop, pageW, pageH, 1f);
         shapes.end();
@@ -468,7 +464,7 @@ public class AtlasViewerApp implements ApplicationListener {
             errorRevision++;
             dirty = true;
         } finally {
-            // Textures have all been uploaded; the source pixels are no longer needed.
+            
             disposePixmaps(request.images);
         }
     }
@@ -565,7 +561,7 @@ public class AtlasViewerApp implements ApplicationListener {
             loadedPages.add(loaded);
         }
 
-        // Textures have all been uploaded.
+        
         int preservedPage = 0;
         if (atlas != null && sourceName.equals(request.sourceName)
                 && samePageFiles(atlas, parsed) && currentPage >= 0) {

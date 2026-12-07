@@ -14,11 +14,6 @@ import com.google.gwt.dom.client.ImageElement;
 import com.google.gwt.user.client.Timer;
 import com.google.gwt.user.client.Window;
 
-/**
- * GWT entry point. The browser file API is used directly (through small JSNI helpers) so the
- * user can select an atlas together with any number of page textures. Decoded images are handed
- * to the shared core as Pixmaps; no server is involved.
- */
 public class HtmlLauncher extends GwtApplication {
     private AtlasViewerApp app;
     private final ObjectMap<String, ImageElement> images = new ObjectMap<>();
@@ -175,9 +170,9 @@ public class HtmlLauncher extends GwtApplication {
         }
     }-*/;
 
-    // ------------------------------------------------------------------
-    // Files
-    // ------------------------------------------------------------------
+    
+    
+    
 
     public void handleFiles(JavaScriptObject fileList) {
         if (fileList == null) return;
@@ -225,7 +220,7 @@ public class HtmlLauncher extends GwtApplication {
         if (atlasFile != null) {
             atlasName = fileName(atlasFile);
             atlasText = null;
-            // A new atlas starts a fresh image set. Selecting only images afterwards adds to it.
+            
             images.clear();
         }
 
@@ -238,8 +233,8 @@ public class HtmlLauncher extends GwtApplication {
         setBusy(true, decodeBusyText());
 
         if (atlasFile != null) {
-            // Read the (small) atlas first. Large images are started from onAtlasRead so they
-            // cannot delay the atlas callback and leave the busy UI at 0 / N.
+            
+            
             try {
                 readAtlasFile(atlasFile, id);
             } catch (Throwable ex) {
@@ -313,7 +308,7 @@ public class HtmlLauncher extends GwtApplication {
         if (id != selectionId) return;
         recordReadFailure(id, message);
         if (atlasText == null) {
-            // The atlas is the prerequisite for image reads; abandon queued images.
+            
             queuedImageFiles.clear();
             pendingReads = 0;
             fail(readErrorMessage);
@@ -413,9 +408,9 @@ public class HtmlLauncher extends GwtApplication {
         return app == null ? "{}" : uiJson(app.getUiState());
     }
 
-    // ------------------------------------------------------------------
-    // UI serialization
-    // ------------------------------------------------------------------
+    
+    
+    
 
     private String uiJson(AtlasViewerApp.UiState state) {
         StringBuilder sb = new StringBuilder(512);
@@ -540,9 +535,9 @@ public class HtmlLauncher extends GwtApplication {
                 || lower.endsWith(".avif");
     }
 
-    // ------------------------------------------------------------------
-    // Browser glue
-    // ------------------------------------------------------------------
+    
+    
+    
 
     private native void installUi() /*-{
         var self = this;
@@ -579,7 +574,6 @@ public class HtmlLauncher extends GwtApplication {
             $wnd.location.reload();
         });
 
-        // Drag and drop, anywhere on the page.
         var depth = 0;
         var overlay = byId('drop-overlay');
         $doc.addEventListener('dragenter', function (event) {
@@ -606,7 +600,6 @@ public class HtmlLauncher extends GwtApplication {
             }
         });
 
-        // Keyboard shortcuts not consumed by libGDX (for example when a toolbar select has focus).
         $doc.addEventListener('keydown', function (event) {
             if (event.target && /^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) return;
             if (event.key === 'f' || event.key === 'F') {

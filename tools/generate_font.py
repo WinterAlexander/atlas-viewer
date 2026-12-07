@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Generate a compact BMFont (ui.fnt + ui.png) used by the atlas overlays.
-
-The glyphs are white with a dark outline so labels stay readable on top of any
-atlas artwork without needing a separate shadow pass at runtime.
-"""
 from PIL import Image, ImageDraw, ImageFont
 import math
 import os
@@ -21,12 +16,10 @@ font = ImageFont.truetype(FONT_PATH, FONT_SIZE)
 ascent, descent = font.getmetrics()
 line_height = ascent + descent + 2
 
-# ASCII, Latin-1, and a few common typographic characters.
 codepoints = list(range(32, 127)) + list(range(160, 256))
 codepoints += [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x2192]
 codepoints = sorted(set(codepoints))
 
-# Measure using the stroke-expanded bounding boxes.
 glyphs = {}
 max_w = 0
 max_h = 0

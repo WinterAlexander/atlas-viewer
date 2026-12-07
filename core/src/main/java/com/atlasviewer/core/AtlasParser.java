@@ -11,12 +11,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
 
-/**
- * Parser for libGDX's plain-text atlas format. It intentionally follows the same rules as
- * libGDX's TextureAtlasData, including page metadata, multi-page atlases, old and new field
- * names, 90/180/270 degree rotation metadata, animation indices, whitespace offsets, and
- * unknown extra region fields such as split and pad.
- */
 public final class AtlasParser {
     private AtlasParser() {
     }
@@ -63,8 +57,8 @@ public final class AtlasParser {
                 lineNumber++;
             }
 
-            // Header entries. libGDX silently ignores everything here; we retain the values so
-            // they can be shown in the UI and future fields are not lost.
+            
+            
             while (line != null && !line.trim().isEmpty()) {
                 int count = readEntry(entry, line);
                 if (count == 0) break;
@@ -215,7 +209,7 @@ public final class AtlasParser {
         }
     }
 
-    /** @return true if the field is one defined by libGDX, false for extra name/value pairs. */
+    
     private static boolean parseRegionField(Region region, String[] entry, int count, int line) {
         String key = entry[0];
         try {
@@ -296,7 +290,7 @@ public final class AtlasParser {
         return sb.toString();
     }
 
-    /** Mirrors TextureAtlasData.readEntry: returns the number of values, 0 on a blank/non-entry line. */
+    
     private static int readEntry(String[] entry, String line) {
         if (line == null) return 0;
         line = line.trim();

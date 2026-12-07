@@ -1,14 +1,3 @@
-/*
- * End-to-end tests for the GWT build.
- *
- * Prerequisites:
- *   ./gradlew :html:dist
- *   npm install
- *   npm run test:web
- *
- * Chromium is used through Playwright's executablePath, so no browser download is needed.
- * Override CHROMIUM_PATH if your Chromium lives somewhere else.
- */
 const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
@@ -78,7 +67,6 @@ function startServer() {
     });
   });
 }
-
 
 async function loadFiles(page, files, expectedRevision) {
   const before = await page.evaluate(() => window.atlasViewer.getDebug().revision);
@@ -209,7 +197,6 @@ function writeTempAtlas(name, text) {
   page.on('console', msg => {
     if (msg.type() === 'error') {
       const text = msg.text();
-      // Chromium's headless mode emits this policy warning about GWT's unload hook.
       if (text.includes('Permissions policy violation: unload')) return;
       consoleErrors.push(text);
     }
@@ -226,9 +213,6 @@ function writeTempAtlas(name, text) {
     return ui && !ui.busy && !ui.loading;
   }, null, { timeout: 30000 });
 
-  // ------------------------------------------------------------------
-  // Initial state
-  // ------------------------------------------------------------------
   console.log('\n[1] Initial state');
   assert.strictEqual(await page.title(), 'libGDX Atlas Viewer');
   assert(await page.isVisible('#empty-state'));
@@ -241,9 +225,6 @@ function writeTempAtlas(name, text) {
   assert(await page.locator('#fatal-overlay').evaluate(el => !el.classList.contains('visible')));
   await screenshot(page, '01-empty');
 
-  // ------------------------------------------------------------------
-  // Basic atlas features
-  // ------------------------------------------------------------------
   console.log('\n[2] Basic single-page atlas with all feature fields');
   let debug = await loadFiles(page, [
     path.join(FIXTURES, 'basic.atlas'),
@@ -367,9 +348,6 @@ function writeTempAtlas(name, text) {
   await page.waitForTimeout(400);
   await page.evaluate(() => window.atlasViewer.fit());
 
-  // ------------------------------------------------------------------
-  // Multi-page atlas and page switching
-  // ------------------------------------------------------------------
   console.log('\n[4] Multi-page atlas');
   debug = await loadFiles(page, [
     path.join(FIXTURES, 'multipage.atlas'),
@@ -413,9 +391,6 @@ function writeTempAtlas(name, text) {
   await page.waitForTimeout(250);
   await screenshot(page, '06-multipage-page0');
 
-  // ------------------------------------------------------------------
-  // Missing textures and adding pages later
-  // ------------------------------------------------------------------
   console.log('\n[5] Missing page textures, then add them');
   const beforeMissing = (await getDebug(page)).revision;
   await page.setInputFiles('#file-input', [path.join(FIXTURES, 'multipage.atlas')]);
@@ -464,9 +439,6 @@ function writeTempAtlas(name, text) {
   assert.strictEqual(debug.pages[0].missing, false);
   assert.strictEqual(debug.pages[1].missing, false);
 
-  // ------------------------------------------------------------------
-  // Premultiplied alpha pages
-  // ------------------------------------------------------------------
   console.log('\n[6] Premultiplied alpha pages render like straight alpha');
   debug = await loadFiles(page, [
     path.join(FIXTURES, 'pma.atlas'),
@@ -490,9 +462,6 @@ function writeTempAtlas(name, text) {
     `PMA and straight pages should composite the same (${pmaPixel} vs ${straightPixel})`);
   assert(pmaPixel[0] > 100 && pmaPixel[3] === 255, 'transparent page should blend over the checkerboard');
 
-  // ------------------------------------------------------------------
-  // Stale atlas page size metadata
-  // ------------------------------------------------------------------
   console.log('\n[7] Stale page metadata uses real texture dimensions');
   debug = await loadFiles(page, [
     path.join(FIXTURES, 'mismatch.atlas'),
@@ -516,9 +485,6 @@ function writeTempAtlas(name, text) {
     'regions below the stale metadata height should still be inside the rendered page');
   await screenshot(page, '09c-stale-page-metadata');
 
-  // ------------------------------------------------------------------
-  // Real MakerKing atlases
-  // ------------------------------------------------------------------
   console.log('\n[8] Real MakerKing atlas files');
   const real = path.join(MAKERKING, 'gfx_1080', 'objectthumbnail');
   if (fs.existsSync(path.join(real, 'objectthumbnail.atlas'))) {
@@ -584,9 +550,6 @@ function writeTempAtlas(name, text) {
     console.log('  Skipping real-asset checks: MakerKing assets not found at', MAKERKING);
   }
 
-  // ------------------------------------------------------------------
-  // Filename fallback: one atlas + one differently named texture
-  // ------------------------------------------------------------------
   console.log('\n[9] Single-page filename fallback');
   const temp = writeTempAtlas('renamed.atlas', fs.readFileSync(path.join(FIXTURES, 'basic.atlas'), 'utf8'));
   const renamedTexture = path.join(temp.dir, 'totally-different-name.png');
@@ -595,9 +558,6 @@ function writeTempAtlas(name, text) {
   assert.strictEqual(debug.pages[0].missing, false,
     'a single page atlas should accept a single arbitrarily named texture');
 
-  // ------------------------------------------------------------------
-  // Error handling
-  // ------------------------------------------------------------------
   console.log('\n[10] Error handling');
   const broken = writeTempAtlas('broken.atlas', [
     'broken.png',
@@ -619,7 +579,6 @@ function writeTempAtlas(name, text) {
   assert(ui.error.includes('invalid page field'), ui.error);
   assert(await page.isVisible('#toast.visible'));
   assert((await page.textContent('#toast-text')).includes('invalid page field'));
-  // The last good atlas remains visible.
   assert.strictEqual(ui.hasModel, true);
   await screenshot(page, '13-error-malformed');
 
@@ -635,7 +594,6 @@ function writeTempAtlas(name, text) {
   ui = await getUi(page);
   assert(ui.error.includes('only one .atlas'), ui.error);
 
-  // Selecting only images before ever choosing an atlas is a friendly error.
   const fresh = await context.newPage();
   await fresh.goto('http://127.0.0.1:' + port + '/', { waitUntil: 'load' });
   await fresh.waitForFunction(() => window.atlasViewer, null, { timeout: 30000 });
@@ -644,9 +602,6 @@ function writeTempAtlas(name, text) {
   assert((await fresh.evaluate(() => window.atlasViewer.getUi().error)).includes('Select a .atlas file'));
   await fresh.close();
 
-  // ------------------------------------------------------------------
-  // Responsive layout
-  // ------------------------------------------------------------------
   console.log('\n[11] Responsive layout');
   await page.setViewportSize({ width: 430, height: 820 });
   await page.waitForTimeout(600);
@@ -663,9 +618,6 @@ function writeTempAtlas(name, text) {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(400);
 
-  // ------------------------------------------------------------------
-  // Startup diagnostics
-  // ------------------------------------------------------------------
   console.log('\n[12] Startup diagnostics');
   const noGlBrowser = await chromium.launch({
     headless: true,
@@ -696,9 +648,6 @@ function writeTempAtlas(name, text) {
   await filePage.screenshot({ path: path.join(SHOTS, '16-startup-file-protocol.png') });
   await fileBrowser.close();
 
-  // ------------------------------------------------------------------
-  // Console / network cleanliness
-  // ------------------------------------------------------------------
   console.log('\n[13] Console and network health');
   assert.deepStrictEqual(pageErrors, [], 'no uncaught page errors');
   assert.deepStrictEqual(badResponses, [], 'no failed HTTP responses');

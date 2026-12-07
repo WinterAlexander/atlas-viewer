@@ -118,7 +118,7 @@ public class AtlasParserTest {
         assertEquals(8, trimmed.findExtra("pad")[3]);
         assertEquals(9, trimmed.findExtra("custom")[0]);
         assertEquals(10, trimmed.findExtra("custom")[1]);
-        // libGDX defaults orig to the region size when everything is absent.
+        
         assertEquals(10, trimmed.originalWidth);
         assertEquals(12, trimmed.originalHeight);
     }
@@ -161,7 +161,7 @@ public class AtlasParserTest {
         assertSame(data.pages.get(0), data.regions.get(0).page);
         assertSame(data.pages.get(0), data.regions.get(1).page);
         assertSame(data.pages.get(1), data.regions.get(2).page);
-        // No leading-blank requirement for the first page, but pages must be separated.
+        
         assertEquals("three", data.regions.get(2).name);
         assertEquals(7, data.regions.get(2).index);
     }

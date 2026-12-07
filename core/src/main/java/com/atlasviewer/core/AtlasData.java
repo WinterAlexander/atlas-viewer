@@ -5,12 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 
-/**
- * In-memory representation of a libGDX texture atlas. The fields and parsing rules mirror
- * {@code com.badlogic.gdx.graphics.g2d.TextureAtlas.TextureAtlasData} so every feature of the
- * text atlas format is supported without requiring a file system (which is important for the
- * GWT file picker).
- */
 public final class AtlasData {
     public final Array<Page> pages = new Array<>();
     public final Array<Region> regions = new Array<>();
@@ -47,10 +41,8 @@ public final class AtlasData {
         public String[] extraNames;
         public int[][] extraValues;
 
-        /**
-         * Width of the rectangle occupied on the page. TexturePacker stores the unrotated
-         * dimensions and marks 90 degree rotations, so swap them here.
-         */
+        
+
         public int packedWidth() {
             return rotate ? height : width;
         }

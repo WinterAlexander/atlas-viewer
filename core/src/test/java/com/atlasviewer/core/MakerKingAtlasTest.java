@@ -13,10 +13,6 @@ import java.util.stream.Stream;
 
 import static org.junit.Assert.assertTrue;
 
-/**
- * Optional integration check that parses every real .atlas file in a MakerKing checkout.
- * The test is skipped when the assets are not available.
- */
 public class MakerKingAtlasTest {
     @Test
     public void parsesEveryAtlasInMakerKing() throws Exception {

@@ -2,10 +2,6 @@ package com.atlasviewer.core;
 
 import com.badlogic.gdx.math.MathUtils;
 
-/**
- * Maps atlas pixel coordinates (origin top-left, y down) to viewport pixels (origin top-left,
- * y down). Keeping this logic separate from rendering makes it straightforward to test.
- */
 public final class ViewTransform {
     public static final float MIN_SCALE = 0.02f;
     public static final float MAX_SCALE = 32f;
@@ -51,7 +47,7 @@ public final class ViewTransform {
         offsetY = topInset + (availableHeight - pageHeight * scale) * 0.5f;
     }
 
-    /** Zooms while keeping the atlas point under the given screen position fixed. */
+    
     public void zoomAt(float factor, float screenX, float screenY) {
         float atlasX = (screenX - offsetX) / scale;
         float atlasY = (screenY - offsetY) / scale;
