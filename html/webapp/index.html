@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#0b0f14">
+    <title>libGDX Atlas Viewer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="embed-html"></div>
+
+<header id="toolbar">
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-text">Atlas <em>Viewer</em></span>
+    </div>
+
+    <button id="open-btn" class="btn primary" type="button" title="Open an .atlas file and its page textures">
+        <span class="btn-icon" aria-hidden="true">＋</span> Open files…
+    </button>
+    <input id="file-input" type="file" multiple
+           accept=".atlas,.txt,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif">
+
+    <div class="divider"></div>
+
+    <div id="page-control" class="field hidden">
+        <label for="page-select">Page</label>
+        <select id="page-select" title="Atlas page"></select>
+    </div>
+
+    <div class="spacer"></div>
+</header>
+
+<section id="empty-state">
+    <div class="empty-card">
+        <div class="empty-icon" aria-hidden="true">
+            <span class="icon-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <h1>See inside any libGDX atlas</h1>
+        <p>Choose an <code>.atlas</code> file together with all of its page textures, or drop them anywhere on this page.</p>
+        <button id="empty-open" class="btn primary large" type="button">Choose atlas files</button>
+        <p class="empty-hint">Multi-page atlases, rotation, whitespace trimming, nine-patch splits and animation indices are supported.</p>
+    </div>
+</section>
+
+<footer id="statusbar">
+    <span id="status-left" class="status-lede">No atlas loaded</span>
+    <span id="hover-info" class="hover-info"></span>
+    <span id="size-warning" class="size-warning hidden"
+          title="The page image dimensions differ from the dimensions written in the atlas. The image's real dimensions are used so regions stay aligned.">image size differs from atlas</span>
+    <span class="spacer"></span>
+    <span id="status-right" class="status-hint"></span>
+</footer>
+
+<div id="busy" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="busy-text">Decoding files…</span>
+</div>
+
+<div id="toast" role="alert">
+    <span id="toast-text"></span>
+    <button id="toast-close" type="button" aria-label="Dismiss">×</button>
+</div>
+
+<div id="drop-overlay">
+    <div class="drop-card">
+        <div class="drop-icon" aria-hidden="true">⇣</div>
+        <strong>Drop atlas files</strong>
+        <span>Include the .atlas file and every page texture it references.</span>
+    </div>
+</div>
+
+<div id="fatal-overlay" role="alertdialog" aria-modal="true">
+    <div class="fatal-card">
+        <div class="fatal-symbol" aria-hidden="true">!</div>
+        <h2>The viewer couldn’t start</h2>
+        <p id="fatal-text"></p>
+        <button id="fatal-reload" class="btn primary" type="button">Reload</button>
+    </div>
+</div>
+
+<script type="text/javascript" src="html/html.nocache.js"></script>
+</body>
+</html>

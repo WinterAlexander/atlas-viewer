@@ -1,0 +1,12 @@
+{
+  "name": "atlas-viewer-web-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end browser tests for the libGDX Atlas Viewer GWT build",
+  "scripts": {
+    "test:web": "node tests/web-test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
+}

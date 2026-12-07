@@ -1,0 +1,55 @@
+plugins {
+    id 'war'
+    id 'org.wisepersist.gwt'
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.badlogicgames.gdx:gdx-backend-gwt:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-backend-gwt:$gdxVersion:sources"
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion:sources"
+    implementation "com.google.jsinterop:jsinterop-annotations:2.0.2:sources"
+}
+
+gwt {
+    gwtVersion = rootProject.gwtVersion
+    maxHeapSize = '2G'
+    minHeapSize = '512M'
+    sourceLevel = '11'
+    modules = ['com.atlasviewer.GdxDefinition']
+    logLevel = 'INFO'
+
+    // GWT compiles from source, so the shared core module and the HTML client need to be
+    // explicit source roots. This also makes core's .gwt.xml descriptor visible.
+    src = files(
+            file('../core/src/main/java'),
+            file('../core/src/main/resources'),
+            file('src/main/java')
+    )
+
+    compiler {
+        strict = true
+        disableCastChecking = true
+        draftCompile = false
+    }
+}
+
+// The GWT preloader copies assets referenced by gdx.assetpath to war/assets.
+tasks.register('dist', Copy) {
+    dependsOn 'compileGwt'
+    into layout.buildDirectory.dir('dist')
+
+    from('build/gwt/out') {
+        exclude 'WEB-INF/**'
+    }
+    from('war') {
+        include 'assets/**'
+    }
+    from('webapp')
+}
+
+tasks.named('dist') {
+    doFirst {
+        delete layout.buildDirectory.dir('dist')
+    }
+}

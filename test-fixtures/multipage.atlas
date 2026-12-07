@@ -1,0 +1,67 @@
+textures/particles.png
+size: 256, 128
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+pma: false
+spark
+  rotate: false
+  xy: 8, 8
+  size: 48, 24
+  orig: 48, 24
+  offset: 0, 0
+  index: 0
+spark
+  rotate: false
+  xy: 8, 40
+  size: 48, 24
+  orig: 48, 24
+  offset: 0, 0
+  index: 1
+flare
+  rotate: true
+  xy: 80, 8
+  size: 56, 24
+  orig: 56, 24
+  offset: 0, 0
+  index: -1
+smoke
+  rotate: false
+  xy: 120, 8
+  size: 40, 40
+  orig: 64, 64
+  offset: 12, 12
+  index: -1
+trail
+  rotate: false
+  bounds: 176, 8, 64, 24
+  offsets: 4, 6, 80, 40
+  index: -1
+
+textures/embers.png
+size: 128, 256
+format: RGBA8888
+filter: Linear, Linear
+repeat: xy
+pma: false
+ember
+  rotate: false
+  xy: 8, 8
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: -1
+ash
+  rotate: false
+  xy: 48, 8
+  size: 48, 32
+  orig: 48, 32
+  offset: 0, 0
+  index: -1
+cinder
+  rotate: true
+  xy: 8, 88
+  size: 64, 32
+  orig: 64, 32
+  offset: 0, 0
+  index: -1

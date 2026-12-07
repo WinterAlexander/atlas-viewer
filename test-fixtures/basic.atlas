@@ -1,0 +1,148 @@
+basic.png
+size: 512, 512
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
+hero_idle
+  rotate: false
+  xy: 16, 16
+  size: 96, 64
+  orig: 96, 64
+  offset: 0, 0
+  index: -1
+hero_walk
+  rotate: false
+  xy: 128, 16
+  size: 96, 64
+  orig: 96, 64
+  offset: 0, 0
+  index: -1
+rock
+  rotate: false
+  xy: 240, 16
+  size: 48, 48
+  orig: 64, 64
+  offset: 8, 8
+  index: -1
+rotated_true
+  rotate: true
+  xy: 300, 16
+  size: 80, 40
+  orig: 80, 40
+  offset: 0, 0
+  index: -1
+rotated_180
+  rotate: 180
+  xy: 352, 16
+  size: 64, 32
+  orig: 64, 32
+  offset: 0, 0
+  index: -1
+rotated_270
+  rotate: 270
+  xy: 432, 16
+  size: 32, 64
+  orig: 32, 64
+  offset: 0, 0
+  index: -1
+frame
+  rotate: false
+  xy: 16, 112
+  size: 40, 40
+  orig: 40, 40
+  offset: 0, 0
+  index: 0
+frame
+  rotate: false
+  xy: 64, 112
+  size: 40, 40
+  orig: 40, 40
+  offset: 0, 0
+  index: 1
+frame
+  rotate: false
+  xy: 112, 112
+  size: 40, 40
+  orig: 40, 40
+  offset: 0, 0
+  index: 2
+ninepatch
+  rotate: false
+  xy: 160, 112
+  size: 48, 48
+  split: 8, 8, 8, 8
+  pad: 4, 4, 4, 4
+  orig: 64, 64
+  offset: 8, 8
+  index: -1
+long_region_name_is_long
+  rotate: false
+  xy: 224, 112
+  size: 128, 40
+  orig: 128, 40
+  offset: 0, 0
+  index: -1
+tiny
+  rotate: false
+  xy: 368, 112
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+café
+  rotate: false
+  xy: 384, 112
+  size: 64, 32
+  orig: 64, 32
+  offset: 0, 0
+  index: -1
+wide
+  rotate: false
+  xy: 16, 176
+  size: 472, 24
+  orig: 472, 24
+  offset: 0, 0
+  index: -1
+modern_trim
+  rotate: false
+  bounds: 16, 224, 32, 48
+  offsets: 8, 8, 48, 64
+  index: -1
+padded
+  rotate: false
+  xy: 64, 224
+  size: 64, 64
+  split: 12, 12, 12, 12
+  pad: 4, 4, 4, 4
+  orig: 72, 72
+  offset: 4, 4
+  index: -1
+repeat_edge
+  rotate: false
+  xy: 144, 224
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+alpha_blob
+  rotate: false
+  xy: 224, 224
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+custom_extra
+  rotate: false
+  xy: 304, 224
+  size: 32, 32
+  orig: 32, 32
+  offset: 0, 0
+  index: -1
+  custom: 7, 8, 9
+edge_bleed
+  rotate: false
+  xy: 504, 488
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
